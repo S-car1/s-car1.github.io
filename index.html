@@ -528,5 +528,36 @@ new IntersectionObserver(a=>seen=a[0].isIntersecting).observe(cv);
 setPlay(true);
 new ResizeObserver(()=>{size();P.forEach(p=>{p.sx=p.x;p.sy=p.y})}).observe(cv);
 </script>
+<style>
+.pres{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}.pres img{width:128px;height:128px;image-rendering:pixelated;background:#dfe3f7;border-radius:24px;padding:10px 10px 0;flex:none}
+.pres p{background:#fff;color:#111a3a!important;border-radius:6px 20px 20px 20px;padding:14px 18px;margin:0!important;opacity:1!important}
+.g{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:10px;align-items:flex-end;transition:opacity .3s,transform .3s}.g.off{opacity:0;transform:translateY(20px);pointer-events:none}
+.g>button{border:0;padding:8px 8px 0;border-radius:22px;background:#dfe3f7;box-shadow:0 8px 24px #0005;line-height:0;flex:none}.g>button img{width:76px;height:76px;image-rendering:pixelated}
+.bub{position:relative;background:#111a3a;color:#fff;border-radius:18px 18px 4px 18px;padding:12px 34px 12px 16px;max-width:260px;font-size:.92rem;box-shadow:0 8px 24px #0004}
+.bub .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#fff;font-size:1.1rem}.bub[hidden]{display:none}
+.bub nav{display:grid;gap:6px;margin-top:10px}.bub nav a{background:#fff;color:#111a3a;border-radius:999px;padding:7px 12px;text-decoration:none;font-weight:600;text-align:center}
+@media(max-width:600px){.pres img{width:76px;height:76px}.g>button img{width:52px;height:52px}.bub{max-width:200px;font-size:.82rem}footer.end{padding-bottom:90px}}
+</style>
+<script>
+(()=>{
+const src=document.querySelector('img.avatar').src, img=()=>`<img src="${src}" alt="">`;
+const SAY={hago:'Toca «Ver ejemplo» en cualquiera de las cuatro.',yo:'Este soy yo, en versión pixel.',recorrido:'Elige una herramienta y mira dónde la usé.',ejemplos:'Toca «Después» y mira el cambio.',ayuda:'Tres preguntas y te digo por dónde partiría.',contacto:'Escríbeme. Respondo yo.'};
+const lead=[...document.querySelectorAll('p')].find(p=>p.textContent.includes('mención Ciencias Económicas'));
+const pres=document.createElement('div');pres.className='pres';pres.innerHTML=img();lead.before(pres);pres.append(lead);
+lead.textContent='Hola, soy Sebastián. '+lead.textContent.replace('Soy Ingeniero','Ingeniero');
+const g=document.createElement('div');g.className='g off';g.innerHTML=`<div class="bub"><button class="x" aria-label="Cerrar">×</button><div class="t"></div></div><button type="button" aria-label="Sebastián">${img()}</button>`;document.body.append(g);
+const bub=g.querySelector('.bub'),t=g.querySelector('.t');let cur='',muted=false,menu=false,timer;
+function show(html,keep){t.innerHTML=html;bub.hidden=false;menu=!!keep;clearTimeout(timer);if(innerWidth<600&&!keep)timer=setTimeout(()=>bub.hidden=true,4000)}
+function update(){g.classList.toggle('off',scrollY<=innerHeight*.6);
+ let id='';for(const k in SAY){const e=document.getElementById(k);if(e&&e.getBoundingClientRect().top<innerHeight*.55)id=k}
+ if(id&&id!==cur){cur=id;if(muted)bub.hidden=true;else show(SAY[id])}}
+bub.hidden=true;
+g.querySelector('.x').onclick=()=>{bub.hidden=true;muted=true};
+g.lastElementChild.onclick=()=>{if(menu&&!bub.hidden){bub.hidden=true;return}muted=false;
+ show('¿Qué quieres hacer?<nav><a href="#ejemplos">Ver ejemplos</a><a href="#ayuda">Hacer la encuesta</a><a href="#contacto">Escribirme</a></nav>',true)};
+bub.addEventListener('click',e=>{if(e.target.tagName==='A')bub.hidden=true});
+addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
 </body>
 </html>
