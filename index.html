@@ -122,24 +122,18 @@ section{padding:104px 0 0}
 .plan b{font:800 1.2rem var(--disp);display:block;margin-bottom:6px}
 .plan .proof{border:0;background:none;color:var(--cobalt);font-weight:600;text-decoration:underline;padding:0;text-align:left;font-size:.9rem}
 .plan p{color:var(--soft)}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.who label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
-.who input{font:inherit;border:1.5px solid #d3d7e8;border-radius:14px;padding:13px 14px;width:100%;color:var(--ink);background:#fff}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px}
 .avatar{image-rendering:pixelated;background:#dfe3f7;border-radius:28px;padding:18px 18px 0;width:220px;height:220px;margin-top:10px;display:block}
 .about p{margin-bottom:14px;max-width:62ch}.about .sign{font:800 1.5rem/1.2 var(--disp);color:var(--cobalt)}
 .reach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
 #contact{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:12px}
-#contact fieldset{margin:0;border:0;padding:0}#contact legend{font:800 1.3rem var(--disp);margin-bottom:12px}
-#contact label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
-#contact input,#contact textarea{font:inherit;border:1.5px solid #d3d7e8;border-radius:14px;padding:12px 14px;width:100%;color:var(--ink);background:#fff;resize:vertical}
-.why{display:flex;flex-wrap:wrap;gap:8px}.why button{border:1.5px solid #d3d7e8;background:none;border-radius:999px;padding:7px 15px;color:var(--ink);font-weight:500}
-.why button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-#whyhint,#contact .small{color:var(--soft);font-size:.88rem}#whyhint{margin-top:10px}
-#count{justify-self:end;font-size:.78rem;color:var(--soft);margin-top:-8px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-#cerr{color:#b3261e;font-weight:600}#cerr:empty{display:none}
-#contact .go{background:var(--cobalt);border:0;color:#fff;border-radius:999px;padding:13px;font-weight:600}
+#contact h3{font:800 1.3rem var(--disp);margin:0 0 4px}
+.presets{display:grid;gap:10px}
+.presets a{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid #d3d7e8;border-radius:16px;padding:14px 18px;color:var(--ink);text-decoration:none;font-weight:600}
+.presets a:hover,.presets a:focus-visible{border-color:var(--cobalt);color:var(--cobalt)}
+.presets a span{font-weight:500;font-size:.88rem;color:var(--soft);white-space:nowrap}
+#contact .small{color:var(--soft);font-size:.88rem;margin:4px 0 0}#contact .small a{color:var(--cobalt);font-weight:600}
+.nav a{border:1.5px solid #d3d7e8;color:var(--ink);border-radius:999px;padding:11px 22px;font-weight:600;text-decoration:none}.nav a.go{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .cases{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.cases button{border:1.5px solid #c9cde0;background:none;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:500}
 .cases button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .ex{background:#fff;border-radius:28px;padding:28px;border:2px solid #ffd2c4;transition:border-color .3s}.ex.after{border-color:#8fdcc7}
@@ -164,8 +158,6 @@ section.w{padding-top:92px}
 .four article:nth-child(2){border-top-color:var(--z1)}.four article:nth-child(3){border-top-color:var(--z2)}.four article:nth-child(4){border-top-color:var(--z3)}
 .four h3{font-size:1.35rem}.four p{color:var(--soft);font-size:.95rem}.four button{margin-top:auto;border:0;background:none;color:var(--cobalt);font-weight:600;text-align:left;padding:0;text-decoration:underline}
 @media(max-width:960px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
-#whobox{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}#whobox[hidden]{display:none}#whobox label{font-size:.82rem}#whobox input{padding:9px 10px}
-dialog{max-height:calc(100vh - 24px)}
 .load{height:8px;border-radius:8px;background:#e4e7f2;overflow:hidden;margin:18px 0 24px}.load i{display:block;height:100%;width:0;background:var(--cobalt);transition:width .5s linear}
 .tasks{list-style:none;padding:0;display:grid;gap:14px}
 .tasks li{display:flex;align-items:center;gap:12px;color:var(--soft);opacity:.35;transition:opacity .3s}
@@ -174,14 +166,6 @@ dialog{max-height:calc(100vh - 24px)}
 .tasks li.done{opacity:1}.tasks li.done::before{content:"✓";border:0;background:var(--cobalt);color:#fff;font-size:12px;line-height:18px;text-align:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 .note{margin-top:20px;background:var(--paper);border-radius:14px;padding:14px 18px;font-size:.95rem}
-dialog{border:0;border-radius:24px;padding:28px;width:min(520px,calc(100vw - 32px));margin:auto;color:var(--ink);box-shadow:0 30px 80px #0007}
-dialog::backdrop{background:#0b1030b3}
-dialog h3{font-size:1.5rem;margin-bottom:14px}
-textarea{width:100%;font:inherit;font-size:.95rem;border:1.5px solid #d3d7e8;border-radius:12px;padding:12px;resize:vertical}
-.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.ways>*{border:1.5px solid var(--cobalt);border-radius:999px;padding:10px;text-align:center;text-decoration:none;font-weight:600;color:var(--cobalt);background:none}
-.ways>:last-child{grid-column:1/-1;background:var(--cobalt);color:#fff}
-dialog form button{background:none;border:0;color:var(--soft);text-decoration:underline}
 .end{margin-top:120px;background:var(--cobalt);color:#fff;padding:80px 0}
 .end h2{font-size:clamp(2.4rem,7vw,5rem)}
 .mail{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -277,7 +261,7 @@ u{text-decoration:none}
 <footer class="end" id="contacto"><div class="w reach">
   <div>
     <h2>¿Conversamos?</h2>
-    <p>Cuéntame qué necesitas o qué te llamó la atención.</p>
+    <p>Elige un tema y escríbeme en un toque, sin formularios.</p>
     <p class="addr">Mi correo es <b>scarcamo@fen.uchile.cl</b></p>
     <div class="mail">
       <button id="copy" type="button">Copiar mi correo</button>
@@ -285,34 +269,12 @@ u{text-decoration:none}
       <a href="CV_Sebastian_Carcamo.pdf" download>Descargar mi CV</a>
     </div>
   </div>
-  <form id="contact" novalidate>
-    <fieldset><legend>¿Sobre qué me escribes?</legend><div class="why"></div><p id="whyhint"></p></fieldset>
-    <label>Tu mensaje *<textarea id="cmsg" rows="5" maxlength="1500" required></textarea></label>
-    <span id="count">0 / 1500</span>
-    <div class="two">
-      <label>Tu nombre *<input id="cname" autocomplete="name" maxlength="60" required></label>
-      <label>Empresa (opcional)<input id="corg" autocomplete="organization" maxlength="80"></label>
-    </div>
-    <label id="cmailbox" hidden>Tu correo (opcional, para responderte)<input id="cmail" type="email" autocomplete="email" maxlength="120"></label>
-    <p id="cerr" role="alert"></p>
-    <button type="submit" class="go">Preparar mensaje</button>
-    <p class="small">En el siguiente paso eliges desde dónde enviarlo. La página no guarda nada.</p>
-  </form>
-</div></footer>
-
-<dialog id="send" aria-labelledby="sendt">
-  <h3 id="sendt">¿Desde dónde quieres escribir?</h3>
-  <div id="whobox" class="who"><label>Tu nombre (opcional)<input data-f="name" autocomplete="name" maxlength="60"></label><label>Empresa (opcional)<input data-f="org" autocomplete="organization" maxlength="80"></label><label>Cargo (opcional)<input data-f="role" autocomplete="organization-title" maxlength="60"></label></div>
-  <textarea id="msg" rows="7" aria-label="Tu mensaje"></textarea>
-  <div class="ways">
-    <a data-w="gmail" target="_blank" rel="noopener">Gmail</a>
-    <a data-w="live" target="_blank" rel="noopener">Outlook o Hotmail</a>
-    <a data-w="office" target="_blank" rel="noopener">Outlook del trabajo</a>
-    <a data-w="app">App de correo</a>
-    <button type="button" id="copymsg">Copiar mensaje y correo</button>
+  <div id="contact">
+    <h3>¿Sobre qué me escribes?</h3>
+    <div class="presets"></div>
+    <p class="small">Se abre con el mensaje listo: lo completas y lo envías. <a id="mailme">¿Prefieres correo?</a></p>
   </div>
-  <form method="dialog"><button>Cerrar</button></form>
-</dialog>
+</div></footer>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -437,26 +399,23 @@ const WHERE=[['En planillas Excel o Google Sheets','Con planillas puedo partir d
  ['En papel o archivos sueltos','Antes de analizar habría que digitalizar y definir un formato común. Eso toma tiempo y conviene saberlo desde el principio.'],
  ['No estoy seguro','Lo primero sería hacer juntos un inventario de qué información existe.']];
 const KIND=['Llenar un cargo','Un proyecto puntual','Una capacitación','Solo conversar'];
-let step=0,where=-1,kind=-1;const need=new Set(),me={name:'',org:'',role:''};
+let step=0,where=-1,kind=-1;const need=new Set();
 const mine=()=>[...need].sort();
-function intro(){const n=me.name.trim(),o=me.org.trim(),c=me.role.trim();
- const t=[n&&'Soy '+n,c&&(n?'mi cargo es '+c:'Mi cargo es '+c),o&&((n||c)?'escribo desde '+o:'Escribo desde '+o)].filter(Boolean).join(', ');return t?t+'.\n\n':''}
-function message(){return `Hola Sebastián:\n\n${intro()}Vi tu portafolio y me gustaría conversar.\n${need.size?'\nNos pasa esto:\n'+mine().map(i=>'- '+NEED[i][0]).join('\n')+'\n':''}${where<0?'':'\nLa información está '+WHERE[where][0].replace(/^\w/,c=>c.toLowerCase())+'.\n'}${kind<0?'':'Busco: '+KIND[kind].toLowerCase()+'.\n'}\nSaludos`}
+function message(){return `Hola Sebastián:\n\nVi tu portafolio y me gustaría conversar.\n${need.size?'\nNos pasa esto:\n'+mine().map(i=>'- '+NEED[i][0]).join('\n')+'\n':''}${where<0?'':'\nLa información está '+WHERE[where][0].replace(/^\w/,c=>c.toLowerCase())+'.\n'}${kind<0?'':'Busco: '+KIND[kind].toLowerCase()+'.\n'}\nSaludos`}
 function opts(list,isOn,pick){return list.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${isOn(i)}">${t}</button>`).join('')}
 function quiz(){const b=$('#stepbox');document.querySelectorAll('.prog li').forEach((l,i)=>l.classList.toggle('on',i<=step));
  const nav=(ok,label)=>`<div class="nav">${step?'<button type="button" data-a="back">Volver</button>':''}<button type="button" class="go" data-a="next" ${ok?'':'disabled'}>${label}</button></div>`;
  if(step===0)b.innerHTML=`<h3>¿Qué les está costando?</h3><p class="hint">Marca hasta tres.</p><div class="opts">${opts(NEED.map(n=>n[0]),i=>need.has(i))}</div>${nav(need.size,'Siguiente')}`;
  if(step===1)b.innerHTML=`<h3>¿Dónde vive la información?</h3><p class="hint">La que se usa para eso.</p><div class="opts">${opts(WHERE.map(w=>w[0]),i=>where===i)}</div>${nav(where>=0,'Siguiente')}`;
  if(step===2)b.innerHTML=`<h3>¿Qué estás buscando?</h3><p class="hint">Para saber cómo seguir.</p><div class="opts">${opts(KIND,i=>kind===i)}</div>${nav(kind>=0,'Ver mi propuesta')}`;
- if(step===3)b.innerHTML=`<h3>Así partiría</h3><ol class="plan">${mine().map(i=>`<li><div><b>${NEED[i][1]}</b><button type="button" class="proof" data-x="${i}">Ver un ejemplo de antes y después</button><button type="button" class="proof" data-j="${NEED[i][4]}">${NEED[i][3]}</button></div><p>${NEED[i][2]}</p></li>`).join('')}</ol><p class="note">${WHERE[where][1]}</p><div class="nav"><button type="button" data-a="back">Volver</button><button type="button" data-a="reset">Empezar de nuevo</button><button type="button" class="go" data-a="send">Enviarme esto</button></div>`;}
+ if(step===3)b.innerHTML=`<h3>Así partiría</h3><ol class="plan">${mine().map(i=>`<li><div><b>${NEED[i][1]}</b><button type="button" class="proof" data-x="${i}">Ver un ejemplo de antes y después</button><button type="button" class="proof" data-j="${NEED[i][4]}">${NEED[i][3]}</button></div><p>${NEED[i][2]}</p></li>`).join('')}</ol><p class="note">${WHERE[where][1]}</p><div class="nav"><button type="button" data-a="back">Volver</button><button type="button" data-a="reset">Empezar de nuevo</button><a class="go" href="${waLink(message())}"${WA?' target="_blank" rel="noopener"':''}>${WA?'Enviarme esto por WhatsApp':'Enviarme esto por correo'}</a>${WA?`<a href="${mailLink(message())}">o por correo</a>`:''}</div>`;}
 $('#stepbox').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const a=t.dataset.a;
  if(t.dataset.x){showCase(+t.dataset.x,0);$('#ejemplos').scrollIntoView();flip=setTimeout(()=>showCase(+t.dataset.x,1),1600);return}
  if(t.dataset.j){sel=+t.dataset.j;tool=null;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',false));detail();$('#recorrido').scrollIntoView();return}
  if(t.dataset.i){const i=+t.dataset.i;
   if(step===0){need.has(i)?need.delete(i):need.size<3&&need.add(i)}else if(step===1)where=i;else kind=i;
   quiz();$(`#stepbox [data-i="${i}"]`).focus({preventScroll:true});return}
- if(a==='send'){openSend();return}
- if(a==='next'){if(step===2){build();return}step++}if(a==='back')step--;if(a==='reset'){step=0;where=kind=-1;need.clear();me.name=me.org=me.role=''}
+ if(a==='next'){if(step===2){build();return}step++}if(a==='back')step--;if(a==='reset'){step=0;where=kind=-1;need.clear()}
  quiz()});
 quiz();
 /* pausa breve que muestra qué se cruza para armar la propuesta */
@@ -499,35 +458,21 @@ document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>showCase(cs,+b.
 showCase(0,0);
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{const i=+b.dataset.case;showCase(i,0);$('#ejemplos').scrollIntoView();flip=setTimeout(()=>showCase(i,1),1200)});
 
-/* enviar sin depender de un programa de correo */
+/* contacto directo: WhatsApp con el mensaje listo, y correo de respaldo */
 const TO='scarcamo@fen.uchile.cl';
-function links(){const e=encodeURIComponent,su=e('Conversemos'),bo=e($('#msg').value),q=`to=${TO}&subject=${su}&body=${bo}`;
- const U={gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${su}&body=${bo}`,live:`https://outlook.live.com/mail/0/deeplink/compose?${q}`,office:`https://outlook.office.com/mail/deeplink/compose?${q}`,app:`mailto:${TO}?subject=${su}&body=${bo}`};
- document.querySelectorAll('[data-w]').forEach(a=>a.href=U[a.dataset.w])}
-function openSend(text){edited=false;const own=typeof text==='string';$('#whobox').hidden=own;$('#msg').value=own?text:message();links();$('#copymsg').textContent='Copiar mensaje y correo';$('#send').showModal();$('#msg').scrollTop=0}
-let edited=false;
-$('#msg').oninput=()=>{edited=true;links()};
-$('#whobox').oninput=e=>{me[e.target.dataset.f]=e.target.value;if(!edited){$('#msg').value=message();links()}};
-$('#copymsg').onclick=async e=>{try{await navigator.clipboard.writeText(`Para: ${TO}\n\n${$('#msg').value}`);e.target.textContent='Copiado, pégalo donde quieras'}catch{$('#msg').select();e.target.textContent='Selecciona y copia el texto'}};
-
-/* formulario de contacto. Para que envíe directo, pegar aquí la dirección del Apps Script (u otro receptor) */
-const ENDPOINT='';
-const WHY=[['Oferta de trabajo','Cuéntame el cargo, dónde es y hasta cuándo reciben postulaciones.'],
- ['Un proyecto','Qué quieres resolver y para cuándo lo necesitas.'],
- ['Una consulta','Pregunta lo que quieras sobre lo que hago.'],
- ['Otra cosa','Te leo igual.']];
-let why=0;
-function setWhy(i){why=i;[...$('.why').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#whyhint').textContent=WHY[i][1]}
-WHY.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w[0];b.onclick=()=>setWhy(i);$('.why').appendChild(b)});setWhy(0);
-$('#cmsg').oninput=e=>$('#count').textContent=e.target.value.length+' / 1500';
-if(ENDPOINT){$('#cmailbox').hidden=false;$('#contact .go').textContent='Enviar mensaje';$('#contact .small').textContent='Uso tus datos solo para responderte.'}
-$('#contact').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg').value.trim(),n=$('#cname').value.trim(),o=$('#corg').value.trim();
- if(!m||!n){$('#cerr').textContent=!m?'Falta escribir tu mensaje.':'Falta tu nombre.';$(!m?'#cmsg':'#cname').focus();return}
- $('#cerr').textContent='';
- const text=`Hola Sebastián:\n\n${m}\n\nMotivo: ${WHY[why][0]}\n${n}${o?', '+o:''}`;
- if(!ENDPOINT){openSend(text);return}
- try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify({motivo:WHY[why][0],nombre:n,empresa:o,correo:$('#cmail').value,mensaje:m})});e.target.reset();setWhy(0);$('#cerr').textContent='Mensaje enviado. Gracias.'}
- catch{openSend(text)}};
+/* TU NÚMERO DE WHATSAPP: solo dígitos, con código de país y sin + (ej. 569XXXXXXXX).
+   Mientras esté vacío, los botones abren el correo en vez de WhatsApp. */
+const WA='';
+const enc=encodeURIComponent;
+const mailLink=(body,su='Conversemos')=>`mailto:${TO}?subject=${enc(su)}&body=${enc(body)}`;
+const waLink=body=>WA?`https://wa.me/${WA}?text=${enc(body)}`:mailLink(body);
+const PRESETS=[['Oferta de trabajo','Hola Sebastián, vi tu portafolio. Te escribo por una oferta de trabajo: '],
+ ['Un proyecto','Hola Sebastián, vi tu portafolio y tengo un proyecto que me gustaría conversar: '],
+ ['Una consulta','Hola Sebastián, vi tu portafolio y tengo una consulta: ']];
+PRESETS.forEach(([t,m])=>{const a=document.createElement('a');a.href=waLink(m);if(WA){a.target='_blank';a.rel='noopener'}
+ a.innerHTML=`${t}<span>${WA?'WhatsApp':'Correo'} →</span>`;$('.presets').appendChild(a)});
+$('#mailme').href=mailLink('Hola Sebastián, vi tu portafolio y ');
+if(!WA)$('#mailme').parentNode.firstChild.textContent='Se abre tu correo con el mensaje listo: lo completas y lo envías. ';
 
 size();P.forEach(p=>{p.x=p.sx=p.tx;p.y=p.sy=p.ty});go(0);requestAnimationFrame(draw);
 let playing=false,timer,seen=true,over=false;
